@@ -9,8 +9,9 @@ Origin: Xiaomi 13 (fuxi) mainline port by ilovecnxx, https://github.com/ilovecnx
 Signed-off-by: lesser-panda <40119257+lesser-panda@users.noreply.github.com>
 ---
  drivers/net/wireless/ath/ath12k/core.c | 18 ++++++++++++++++++
+ drivers/net/wireless/ath/ath12k/mac.c  |  3 ++-
  drivers/net/wireless/ath/ath12k/reg.c  | 12 ++++++++++++
- 2 files changed, 30 insertions(+)
+ 3 files changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
 index 353fb9c5a69d..d4afcd2613ee 100644
@@ -55,6 +56,20 @@ index 353fb9c5a69d..d4afcd2613ee 100644
  	return 0;
  }
  EXPORT_SYMBOL(ath12k_core_resume);
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 7872e7cb3c06..047c76c95c2c 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -11485,7 +11485,8 @@ ath12k_mac_vdev_start_restart(struct ath12k_link_vif *arvif,
+ 						   &arvif->reg_tpc_info);
+ 	}
+ 
+-	ar->num_started_vdevs++;
++	if (!restart)
++		ar->num_started_vdevs++;
+ 	ath12k_dbg(ab, ATH12K_DBG_MAC,  "vdev %pM started, vdev_id %d\n",
+ 		   ahvif->vif->addr, arvif->vdev_id);
+ 
 diff --git a/drivers/net/wireless/ath/ath12k/reg.c b/drivers/net/wireless/ath/ath12k/reg.c
 index 7cf3dbc4fc8a..aa7ce10d09f6 100644
 --- a/drivers/net/wireless/ath/ath12k/reg.c
