@@ -9,14 +9,13 @@ Origin: Xiaomi 13 (fuxi) mainline port by ilovecnxx, https://github.com/ilovecnx
 Signed-off-by: lesser-panda <40119257+lesser-panda@users.noreply.github.com>
 ---
  sound/soc/qcom/sc8280xp.c | 75 ++++++++++++++++++++++++++++++++++++---
- sound/soc/soc-ops.c       |  4 ++-
- 2 files changed, 73 insertions(+), 6 deletions(-)
+ 1 file changed, 70 insertions(+), 5 deletions(-)
 
 diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
-index e136407c56bf..9ab747e23880 100644
+index 874b4a19c78a..c6d849fa246c 100644
 --- a/sound/soc/qcom/sc8280xp.c
 +++ b/sound/soc/qcom/sc8280xp.c
-@@ -91,6 +91,9 @@ struct qcom_snd_soc_common {
+@@ -92,6 +92,9 @@ struct qcom_snd_soc_common {
  	int num_controls;
  	unsigned int codec_dai_fmt;
  	bool codec_sysclk_set;
@@ -26,7 +25,7 @@ index e136407c56bf..9ab747e23880 100644
  	bool mi2s_mclk_enable;
  	bool mi2s_bclk_enable;
  	bool wcd_jack;
-@@ -252,6 +255,22 @@ static int sc8280xp_snd_init(struct snd_soc_pcm_runtime *rtd)
+@@ -253,6 +256,22 @@ static int sc8280xp_snd_init(struct snd_soc_pcm_runtime *rtd)
  		snd_soc_limit_volume(card, "SpkrLeft PA Volume", 17);
  		snd_soc_limit_volume(card, "SpkrRight PA Volume", 17);
  		break;
@@ -49,7 +48,7 @@ index e136407c56bf..9ab747e23880 100644
  	case DISPLAY_PORT_RX_0:
  		/* DISPLAY_PORT dai ids are not contiguous */
  		dp_pcm_id = 0;
-@@ -359,7 +378,7 @@ static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
+@@ -360,7 +379,7 @@ static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
  	bool mi2s_bclk_enable = data->priv->mi2s_bclk_enable;
  	int mclk_freq;
  	int bclk_freq = sc8280xp_get_bclk_freq(params);
@@ -58,7 +57,7 @@ index e136407c56bf..9ab747e23880 100644
  
  	dai_data = sc8280xp_get_dai_data(data->priv, cpu_dai->id);
  	mclk_freq = sc8280xp_get_mclk_freq(params);
-@@ -382,10 +401,26 @@ static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
+@@ -383,10 +402,26 @@ static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
  			return ret;
  
  		if (data->priv->codec_dai_fmt) {
@@ -89,7 +88,7 @@ index e136407c56bf..9ab747e23880 100644
  		}
  
  		if (mi2s_mclk_enable) {
-@@ -411,6 +446,21 @@ static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
+@@ -412,6 +447,21 @@ static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
  			if (ret && ret != -ENOTSUPP)
  				return ret;
  		}
@@ -111,7 +110,7 @@ index e136407c56bf..9ab747e23880 100644
  		break;
  	case PRIMARY_TDM_RX_0 ... QUINARY_TDM_TX_7:
  	case AIF_TDM_RX_0 ... AIF_TDM_TX_12:
-@@ -710,6 +760,19 @@ static const struct qcom_snd_soc_common sm8550_priv_data = {
+@@ -731,6 +781,19 @@ static const struct qcom_snd_soc_common sm8550_priv_data = {
  			 SND_SOC_DAIFMT_I2S,
  };
  
@@ -131,7 +130,7 @@ index e136407c56bf..9ab747e23880 100644
  static const struct qcom_snd_soc_common sm8650_priv_data = {
  	.driver_name = "sm8650",
  	.dapm_widgets = sc8280xp_dapm_widgets,
-@@ -750,6 +813,8 @@ static const struct of_device_id snd_sc8280xp_dt_match[] = {
+@@ -772,6 +835,8 @@ static const struct of_device_id snd_sc8280xp_dt_match[] = {
  	{ .compatible = "qcom,sm8550-sndcard", .data = &sm8550_priv_data },
  	{ .compatible = "qcom,sm8650-sndcard", .data = &sm8650_priv_data },
  	{ .compatible = "qcom,sm8750-sndcard", .data = &sm8750_priv_data },
@@ -140,18 +139,3 @@ index e136407c56bf..9ab747e23880 100644
  	{}
  };
  
-diff --git a/sound/soc/soc-ops.c b/sound/soc/soc-ops.c
-index b3a719604ec7..2447b3e7b96c 100644
---- a/sound/soc/soc-ops.c
-+++ b/sound/soc/soc-ops.c
-@@ -457,7 +457,9 @@ int snd_soc_limit_volume(struct snd_soc_card *card, const char *name, int max)
- 		struct soc_mixer_control *mc =
- 			(struct soc_mixer_control *)kctl->private_value;
- 
--		if (max <= mc->max - mc->min) {
-+		/* SX controls store the step count in max, not a register limit. */
-+		if (max <= (kctl->info == snd_soc_info_volsw_sx ?
-+			    mc->max : mc->max - mc->min)) {
- 			mc->platform_max = max;
- 			ret = snd_soc_clip_to_platform_max(kctl);
- 		}

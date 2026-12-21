@@ -2,7 +2,7 @@
 
 Linux kernel patches and config for the **Xiaomi 13 Ultra** (codename *ishtar*, Snapdragon 8 Gen 2 / SM8550).
 
-This repository holds a patch series on top of upstream **v7.4-rc5** and the tested kernel config. It is packaged
+This repository holds a patch series on top of upstream **v7.4** and the tested kernel config. It is packaged
 as `kernel-ishtar` by [ishtar-packages](https://github.com/lesser-panda/ishtar-packages), which builds Fedora RPMs
 and publishes them as a dnf repository.
 
