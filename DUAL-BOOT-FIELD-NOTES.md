@@ -2,6 +2,8 @@
 
 > 实验记录，非通用安装教程。一次成功不代表其他设备、内存版本或系统版本可复现。解锁、分区、刷写和恢复都可能导致数据丢失或设备无法启动。操作前应备份并验证恢复途径，切勿重新锁定 Bootloader。
 
+[查看引导源码、固定版本和离线构建方法](boot-reference/README.md)
+
 ## 致谢与来源
 
 本项目 fork 自 [lesser-panda/ishtar-kernel](https://github.com/lesser-panda/ishtar-kernel)，感谢作者及贡献者为 Xiaomi 13 Ultra 的 Linux 内核移植所做的工作。Fedora 软件包与设备支持来自 [lesser-panda/ishtar-packages](https://github.com/lesser-panda/ishtar-packages)。同时感谢 [ilovecnxx 的 Xiaomi 13 fuxi Linux 项目](https://github.com/ilovecnxx/xiaomi13-fuxi-linux-ubuntu26.10-kernel7.3)，其 U-Boot 和设备移植经验提供了重要参考。这里记录的是独立实机实验，不代表上游项目支持此安装方式。
@@ -21,6 +23,7 @@
 5. **启动文件的哈希要与菜单一致。** 早期一次失败由菜单引用旧 initrd 哈希造成。最终菜单从手机启动分区读取内核、DTB 和 initrd 并验证哈希，任何文件变动都需要重新适配和验证。自动内核更新不会自动更新这套自定义菜单。
 6. **SELinux 不能靠关闭解决。** 安装后曾进行一次授权的 SELinux relabel，Fedora 随后正常启动，实测为 Enforcing。排查标签问题时保留安全策略并先核实原因。
 7. **5 GHz 尚未解决。** 2.4 GHz 连接可用。无线地区数据库启动时曾加载失败，运行中重载并设置实际所在国家后可扫描到部分 5 GHz 网络，但目标网络未发现，5 GHz 关联与持久化均未通过。切勿使用错误国家码绕过当地频谱限制。
+8. **分区号的进制会影响启动。** C 代码用十进制 31 检查 `ishtar_boot`，传给此版 U-Boot 的 `ext4load scsi` 时要写成十六进制 `1f`。旧源码的 `%d:31` 会把分区号指向十进制 49。实测版本使用 `%x:1f`。排查时分开核对 GPT 检查结果和传给加载命令的字符串，避免通过删除几何检查来掩盖问题。
 
 ## 维护注意事项
 

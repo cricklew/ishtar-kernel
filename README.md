@@ -1,4 +1,6 @@
-> **Fork field report / 双系统实机记录:** [Android + Fedora dual-boot notes](DUAL-BOOT-FIELD-NOTES.md). This independent experiment documents one tested device and its limitations. Thanks to lesser-panda and all upstream contributors.
+> **[双系统引导源码与构建方法 / U-Boot sources and build guide](boot-reference/README.md)** · [实机记录、踩坑与风险 / Field notes](DUAL-BOOT-FIELD-NOTES.md)
+>
+> This fork documents an independent Android + Fedora experiment on one Xiaomi 13 Ultra. Thanks to lesser-panda and all upstream contributors. The upstream kernel description follows.
 
 # ishtar-kernel
 
