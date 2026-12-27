@@ -1,3 +1,5 @@
+> **Fork field report / 双系统实机记录:** [Android + Fedora dual-boot notes](DUAL-BOOT-FIELD-NOTES.md). This independent experiment documents one tested device and its limitations. Thanks to lesser-panda and all upstream contributors.
+
 # ishtar-kernel
 
 Linux kernel patches and config for the **Xiaomi 13 Ultra** (codename *ishtar*, Snapdragon 8 Gen 2 / SM8550).
