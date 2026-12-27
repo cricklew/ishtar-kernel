@@ -47,7 +47,7 @@ static int do_macc_ufs_ro(struct cmd_tbl *cmdtp, int flag, int argc,
         puts("STOP: storage boot prerequisites not met. Android remains untouched.\n");
         return CMD_RET_FAILURE;
     }
-    snprintf(bootpart,sizeof(bootpart),"%d:31",candidate);
+    snprintf(bootpart,sizeof(bootpart),"%x:1f",candidate);
     if(env_set("macc_part",bootpart))return CMD_RET_FAILURE;
     printf("PASS: exact Fedora storage geometry verified; boot partition %s\n", bootpart);
     return CMD_RET_SUCCESS;
