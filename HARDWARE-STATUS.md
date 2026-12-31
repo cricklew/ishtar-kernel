@@ -6,6 +6,17 @@
 
 以下依据设备实测报告和服务状态。已识别表示软件能看到设备或接口，未发现表示本次环境没有足够的可用证据。结论仅限此版本和配置。
 
+## 上游更新核对（2026-12-31）
+
+| 组件 | 上游进展 | 本项目状态 |
+|---|---|---|
+| 内核与关机 | [E092 · 86dac30](https://github.com/lesser-panda/ishtar-kernel/commit/86dac308f2628243a129d12d81eb614785b4b3da) 调整 ath12k 关机时的复位流程，修复蓝牙关闭时关机可能变成重启的问题 | Fork 已包含补丁。报告中的实测内核为 `e70af1e`，早于该补丁。上游将新版列入[测试通道 #9](https://github.com/lesser-panda/ishtar-packages/issues/9)，本机尚未验证。5 GHz 关联与蓝牙地址问题仍需单独排查 |
+| 引导 | U-Boot 已发布 [v2027.01-rc5](https://github.com/u-boot/u-boot/releases/tag/v2027.01-rc5) | [Stage21](boot-reference/README.md) 仍固定在已复现的 rc1 构建基线。rc5 尚未验证存储只读限制、菜单和脱机启动 |
+| Fedora 设备包与移植参考 | [ishtar-packages · 54dc35a](https://github.com/lesser-panda/ishtar-packages/commit/54dc35af19b16481dcde760e2d45da34948850ab) 和 [fuxi · 0684649](https://github.com/ilovecnxx/xiaomi13-fuxi-linux-ubuntu26.10-kernel7.3/commit/068464957e4339dff81e9a7abf3ed9dfd20ac67f) | 默认分支与本地参考源码一致 |
+| 语音键盘 | [TinyASR · c2e03f2](https://github.com/dkaraush/tinyasr/commit/c2e03f26442ab2e4b9e14c3919a85eede2f86d84) 与 [Plasma Keyboard 6.8.4](https://invent.kde.org/plasma/plasma-keyboard/-/tags/v6.8.4) | TinyASR 主分支与离线包基线一致，Plasma Keyboard 6.8 系列未见更新标签 |
+
+**升级提醒**　这套双系统菜单固定校验内核、initrd 和设备树。测试新内核前先核对加载路径、长度、哈希和回退方案，避免直接照搬上游的一次性启动步骤。
+
 ## 图形和交互
 
 | 项目 | 状态 | 实测依据与限制 |
