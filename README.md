@@ -1,5 +1,7 @@
 # Xiaomi 13 Ultra · Android + Fedora
 
+[English downloads and setup](#downloads-and-setup)
+
 ## 下载与使用
 
 ### Stage22 双系统引导离线构建包
@@ -35,6 +37,43 @@ bash install.sh
 遇到已有键盘布局或语音组件，安装脚本会停止以保留现有文件。完整依赖、回退步骤和测试范围见[语音输入说明](voice-osk/README.md)。
 
 [硬件状态](HARDWARE-STATUS.md) · [双系统实机记录](DUAL-BOOT-FIELD-NOTES.md)
+
+## Downloads and setup
+
+### Stage22 offline dual-boot build kit
+
+Build the U-Boot rc5 bootloader for the Xiaomi 13 Ultra (ishtar). The archive includes source, build scripts, pinned upstream dependencies, and the Stage21 fallback build. The reference build uses Fedora 45 ARM64 and GCC 16.2.1. Install the U-Boot build dependencies before starting.
+
+[Download Stage22 (90.16 MB)](https://github.com/cricklew/ishtar-kernel/releases/download/stage22/ishtar-stage22.tar.gz) · [SHA-256 checksum](https://github.com/cricklew/ishtar-kernel/releases/download/stage22/ishtar-stage22.tar.gz.sha256)
+
+```bash
+sha256sum -c ishtar-stage22.tar.gz.sha256
+tar -xzf ishtar-stage22.tar.gz
+cd ishtar-stage22
+bash build.sh stage22
+```
+
+The script prints the path to the built U-Boot binary. Recovery packaging requires a matching runtime FDT, kernel DTB, vendor DTB, and DTBO from your own device. Follow the README inside the archive for packaging. Keep RAM-only images for temporary boot tests.
+
+To boot the older Fedora kernel from the Stage22 menu, choose the second entry (e70af1e) with its boot files intact. To rebuild the Stage21 bootloader itself, run `bash build.sh stage21` and follow the Stage21 packaging and recovery procedure with your original private inputs and verified backup.
+
+[Stage22 build guide](https://github.com/cricklew/ishtar-kernel/tree/stage22/stage22) · [Stage21 fallback guide](https://github.com/cricklew/ishtar-kernel/tree/stage22/boot-reference)
+
+### TinyASR offline Chinese voice input
+
+Hold the microphone key on the Fedora Plasma Mobile keyboard to dictate Chinese locally. The archive includes the models, engine source, keyboard layouts, and installer. The reference environment is Fedora 45 ARM64 with Plasma Keyboard 6.8.4 and Qt 6.12.1. Install Rust (2024 edition support), Bash, Python 3.10+, parecord, PipeWire Pulse, gzip, and GNU coreutils first.
+
+[Download TinyASR (37.55 MB)](https://github.com/cricklew/ishtar-kernel/releases/download/voice-osk-v1/voice-osk-v1.tar.gz)
+
+```bash
+tar -xzf voice-osk-v1.tar.gz
+cd voice-osk
+bash install.sh
+```
+
+Run the installer as your regular user, then log out and back in. The installer stops if it finds existing user keyboard layouts or voice components. ARM64 compilation, model loading, and a silent WAV test passed. Fresh-install live dictation remains to be tested.
+
+[Dependencies and uninstall guide](https://github.com/cricklew/ishtar-kernel/blob/voice-osk-v1/voice-osk/README.md)
 
 ## 移植关系与致谢
 
