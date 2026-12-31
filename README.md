@@ -1,6 +1,40 @@
 # Xiaomi 13 Ultra · Android + Fedora
 
-[硬件状态](HARDWARE-STATUS.md) · [中文语音键盘](voice-osk/README.md) · [离线源码与模型包](https://github.com/cricklew/ishtar-kernel/releases/tag/voice-osk-v1)
+## 下载与使用
+
+### Stage22 双系统引导离线构建包
+
+用于在 Xiaomi 13 Ultra（ishtar）上构建 U-Boot rc5 双内核引导器。包内含 Stage22 与 Stage21 回退版的源码、工具和离线依赖。
+
+**[直接下载 Stage22（90.16 MB）](https://github.com/cricklew/ishtar-kernel/releases/download/stage22/ishtar-stage22.tar.gz)** · [SHA-256 校验文件](https://github.com/cricklew/ishtar-kernel/releases/download/stage22/ishtar-stage22.tar.gz.sha256) · [发布说明](https://github.com/cricklew/ishtar-kernel/releases/tag/stage22)
+
+在已准备好 U-Boot 编译依赖的 Linux 环境中解压并构建。实测环境为 Fedora 45 ARM64、GCC 16.2.1。
+
+```bash
+tar -xzf ishtar-stage22.tar.gz
+cd ishtar-stage22
+bash build.sh stage22
+```
+
+要重建 Stage21 回退版，在同一目录运行 `bash build.sh stage21`。构建得到 U-Boot 二进制。制作 Recovery 镜像还需使用与目标手机匹配的私有设备树输入。详见[构建与打包指南](stage22/README.md)和 [Stage21 回退说明](boot-reference/README.md)。
+
+### TinyASR 中文离线语音输入包
+
+用于在 Fedora Plasma Mobile 屏幕键盘上按住麦克风听写中文。包内含识别模型、源码和安装脚本。适配 Fedora 45 ARM64、Plasma Keyboard 6.8.4 和 Qt 6.12.1。
+
+**[直接下载语音输入包（37.55 MB）](https://github.com/cricklew/ishtar-kernel/releases/download/voice-osk-v1/voice-osk-v1.tar.gz)** · [发布说明](https://github.com/cricklew/ishtar-kernel/releases/tag/voice-osk-v1)
+
+在 Fedora 中准备 Rust、Python 3 和 parecord 等依赖后，以当前用户运行以下命令。安装后注销并重新登录。
+
+```bash
+tar -xzf voice-osk-v1.tar.gz
+cd voice-osk
+bash install.sh
+```
+
+遇到已有键盘布局或语音组件，安装脚本会停止以保留现有文件。完整依赖、回退步骤和测试范围见[语音输入说明](voice-osk/README.md)。
+
+[硬件状态](HARDWARE-STATUS.md) · [双系统实机记录](DUAL-BOOT-FIELD-NOTES.md)
 
 ## 移植关系与致谢
 
