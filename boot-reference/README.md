@@ -1,5 +1,9 @@
 # Xiaomi 13 Ultra（ishtar）双系统引导源码与构建
 
+> **菜单版本提示**　本页构建脚本、哈希和下文的按键说明对应 Stage21。使用 [Stage22（rc5）](../HARDWARE-STATUS.md) 时，第一项为新版 Fedora，第二项为旧内核回退，**第三项**才是 `Restart Android`。请按菜单文字选择。
+
+## Stage21 启动方式
+
 默认启动 Android。拔掉数据线，关机后按音量加和电源，出现 MI 标志时松开。在 Recovery 菜单中用音量键选项、短按电源确认。第一项 **Boot installed Fedora** 从内置存储启动 Fedora，第二项 **Restart Android** 执行 `reset`。这三条路径在一台已解锁的 16 GB / 512 GB ishtar 上各确认一次，当时活动槽为 A、BCB 为空。详见[实机记录与恢复风险](../DUAL-BOOT-FIELD-NOTES.md)。
 
 > 这里只构建引导程序，假定 Fedora 和启动文件已就绪。实验机的 userdata 曾被格式化，原数据已清除。解锁、分区、刷写都可能导致数据丢失或无法开机。请先验证离机备份与恢复路径，切勿重新锁定 Bootloader。本目录不提供刷写命令。所有设备输入和输出都应留在仓库外。
