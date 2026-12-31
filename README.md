@@ -8,7 +8,7 @@
 - **系统与引导参考** [ishtar-packages](https://github.com/lesser-panda/ishtar-packages)、[ilovecnxx 的 fuxi 移植](https://github.com/ilovecnxx/xiaomi13-fuxi-linux-ubuntu26.10-kernel7.3)、[U-Boot](https://github.com/u-boot/u-boot)。
 - **语音输入上游** [Plasma Keyboard](https://invent.kde.org/plasma/plasma-keyboard)、[TinyASR](https://github.com/dkaraush/tinyasr)、[Telegram 模型](https://huggingface.co/TelegramMessenger/TinyASR)、[Silero VAD](https://github.com/snakers4/silero-vad)。感谢各项目作者与贡献者。各组件保留独立许可。
 
-> **[双系统引导源码与构建方法 / U-Boot sources and build guide](boot-reference/README.md)** · [实机记录、踩坑与风险 / Field notes](DUAL-BOOT-FIELD-NOTES.md)
+> **[Stage22 双内核引导与构建 / U-Boot rc5](stage22/README.md)** · [Stage21 回退版本 / rc1](boot-reference/README.md) · [实机记录、踩坑与风险 / Field notes](DUAL-BOOT-FIELD-NOTES.md)
 >
 > This fork documents an independent Android + Fedora experiment on one Xiaomi 13 Ultra. Thanks to lesser-panda and all upstream contributors. The upstream kernel description follows.
 

@@ -12,7 +12,7 @@
 - **回读**　据实机回读记录，`recovery_a` 前 15,790,080 字节与本机 Stage22 镜像逐字节一致。本地复核文件长度及 SHA-256 均吻合。`misc` 开头 64 字节全零，仅说明该范围的读数。
 - **关机**　已在关闭蓝牙时验证正常关机。对应 [ath12k E092 修复](https://github.com/lesser-panda/ishtar-kernel/commit/86dac308f2628243a129d12d81eb614785b4b3da)，另见[上游测试记录 #9](https://github.com/lesser-panda/ishtar-packages/issues/9)。
 - **服务**　SELinux 保持 Enforcing，sshd 已设为开机启动且正在运行。仅在可信网络使用密钥认证。
-- **版本范围**　仓库的[构建示例](boot-reference/README.md)仍对应 Stage21（rc1）。下面未特别标注复测的图形及外设数据来自原 `e70af1e` 内核和 Mesa 26.3.2。
+- **版本范围**　[Stage22 构建方法](stage22/README.md)对应 rc5，另保留 [Stage21 回退版本](boot-reference/README.md)（rc1）。下面未特别标注复测的图形及外设数据来自原 `e70af1e` 内核和 Mesa 26.3.2。
 
 ## 其他上游版本（2026-12-31）
 
